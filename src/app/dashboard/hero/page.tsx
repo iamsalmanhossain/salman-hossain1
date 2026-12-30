@@ -56,13 +56,30 @@ export default function HeroDashboard({ hideHeader, onNext }: { hideHeader?: boo
   });
 
   const onSubmit = (formData: CreateHeroSectionDto) => {
-    const payload = {
+    const designations = typeof formData.designations === 'string'
+      ? (formData.designations as string).split(',').map(s => s.trim()).filter(Boolean)
+      : Array.isArray(formData.designations) ? formData.designations : [];
+
+    const payload: Record<string, any> = {
       ...formData,
-      designations: (formData.designations as unknown as string).split(',').map(s => s.trim()).filter(Boolean),
+      designations,
       experienceYears: Number(formData.experienceYears) || 0,
       totalProjects: Number(formData.totalProjects) || 0,
       totalToolsAndTech: Number(formData.totalToolsAndTech) || 0,
     };
+
+    // Remove empty optional string fields so backend validators (e.g. email) don't reject ""
+    (['email', 'phone', 'location', 'resumeUrl', 'profileImage'] as const).forEach((field) => {
+      if (typeof payload[field] === 'string') {
+        const trimmed = payload[field].trim();
+        if (trimmed) {
+          payload[field] = trimmed;
+        } else {
+          delete payload[field];
+        }
+      }
+    });
+
     updateMutation.mutate(payload as CreateHeroSectionDto);
   };
 

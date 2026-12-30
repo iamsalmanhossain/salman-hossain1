@@ -10,7 +10,8 @@ interface PreloaderProps {
 
 export default function Preloader({ onLoadingComplete, isLoading }: PreloaderProps) {
   const [show, setShow] = useState(true);
-  const [videoEnded, setVideoEnded] = useState(false);
+  // Video commented out, so mark videoEnded as true immediately so preloader doesn't hang
+  const [videoEnded, setVideoEnded] = useState(true);
 
   useEffect(() => {
     if (typeof window !== 'undefined') {
@@ -50,7 +51,7 @@ export default function Preloader({ onLoadingComplete, isLoading }: PreloaderPro
           transition={{ duration: 0.8, ease: "easeInOut" }}
           className="fixed inset-0 z-[9999] flex flex-col items-center justify-center bg-black"
         >
-          <div className="w-full max-w-md aspect-video relative flex flex-col items-center justify-center">
+          {/* <div className="w-full max-w-md aspect-video relative flex flex-col items-center justify-center">
             <video
               src="/loading-video.mp4"
               autoPlay
@@ -59,7 +60,7 @@ export default function Preloader({ onLoadingComplete, isLoading }: PreloaderPro
               onEnded={() => setVideoEnded(true)}
               className="w-full h-full object-contain"
             />
-          </div>
+          </div> */}
           <div className="mt-8 flex flex-col items-center">
             <div className="w-48 h-1 bg-gray-800 rounded-full overflow-hidden">
               <motion.div

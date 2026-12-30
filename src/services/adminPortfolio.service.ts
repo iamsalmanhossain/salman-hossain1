@@ -7,8 +7,10 @@ export const AdminPortfolioService = {
     try {
       const res = await fetchApi.get<{ data: AdminPortfolioTemplate | null }>('/admin-portfolio/active');
       return res.data;
-    } catch (error) {
-      console.error("Failed to fetch active template:", error);
+    } catch (error: any) {
+      if (error?.response?.status !== 404) {
+        console.error("Failed to fetch active template:", error);
+      }
       return { data: null };
     }
   },
